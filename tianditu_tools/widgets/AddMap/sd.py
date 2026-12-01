@@ -219,13 +219,17 @@ class SdAction(QAction):
     def __init__(self, iface, parent=None):
         super().__init__(parent)
         self.iface = iface
-        self.dock = SdDock(iface)
+        self.dock = None
         self.setIcon(icons["map"])
         self.setText("天地图·山东 ↗︎")
         self.triggered.connect(self.open_dock)
 
     def open_dock(self):
-        # https://qgis.org/pyqgis/master/gui/QgisInterface.html#qgis.gui.QgisInterface.addTabifiedDockWidget
-        self.iface.addTabifiedDockWidget(
-            RightDockWidgetArea, self.dock, ["sd"], raiseTab=True
-        )
+        # 菜单重建后本 Action 会被销毁，但主窗口仍托管着旧的 DockWidget
+        if self.dock is None:
+            self.dock = self.iface.mainWindow().findChild(SdDock)
+        if self.dock is None:
+            self.dock = SdDock(self.iface)
+            self.iface.addDockWidget(RightDockWidgetArea, self.dock)
+        self.dock.show()
+        self.dock.raise_()
