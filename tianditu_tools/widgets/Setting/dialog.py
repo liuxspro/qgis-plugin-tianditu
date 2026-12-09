@@ -105,7 +105,7 @@ class SettingDialog(QtWidgets.QDialog, Ui_SettingDialog):
         self.mLineEdit_key.textChanged.connect(self._on_key_text_changed)
         self.mLineEdit_key.returnPressed.connect(self._on_add_key)
         self.saveButton.clicked.connect(self._on_add_key)
-        self.keyTableWidget.currentCellChanged.connect(self._on_current_cell_changed)
+        self.keyTableWidget.cellClicked.connect(self._on_cell_clicked)
         self.checkBox_key_rand.stateChanged.connect(self._on_key_random_toggled)
         self.subdomainComboBox.currentTextChanged.connect(self._on_subdomain_changed)
         self.checkBox_domain_rand.stateChanged.connect(
@@ -162,6 +162,9 @@ class SettingDialog(QtWidgets.QDialog, Ui_SettingDialog):
                     ),
                 )
             self._update_current_marker()
+            active_row = self._active_row()
+            if active_row >= 0 and not self.conf.random_key:
+                table.setCurrentCell(active_row, 1)
         finally:
             self._loading = False
 
@@ -179,6 +182,15 @@ class SettingDialog(QtWidgets.QDialog, Ui_SettingDialog):
         button.clicked.connect(slot)
         layout.addWidget(button, 0, AlignCenter)
         return container
+
+    def _active_row(self) -> int:
+        """当前 Key 所在行，不存在时返回 -1"""
+        active = self.conf.active_key
+        for row in range(self.keyTableWidget.rowCount()):
+            item = self.keyTableWidget.item(row, 1)
+            if item is not None and item.data(UserRole) == active:
+                return row
+        return -1
 
     def _update_current_marker(self):
         """用对钩标记当前 Key；随机模式下不显示当前 Key"""
@@ -263,26 +275,16 @@ class SettingDialog(QtWidgets.QDialog, Ui_SettingDialog):
     def _on_key_failed(self, message: str):
         self.show_status(message, "error")
 
-    def _on_current_cell_changed(
-        self, current_row, _current_column, _previous_row, _previous_column
-    ):
-        if self._loading or current_row < 0:
+    def _on_cell_clicked(self, row: int, _column: int):
+        """只在用户点击行时切换当前 Key（焦点变化不触发）"""
+        if row < 0 or self.conf.random_key:
             return
-        if not self.conf.random_key:
-            item = self.keyTableWidget.item(current_row, 1)
-            key = (item.data(UserRole) or "") if item else ""
-            if key and key != self.conf.active_key:
-                self.conf.active_key = key
-                self._update_current_marker()
-        self._clear_current_cell()
-
-    def _clear_current_cell(self):
-        """清除 current index，避免选中行的背景色残留"""
-        self._loading = True
-        try:
-            self.keyTableWidget.setCurrentCell(-1, -1)
-        finally:
-            self._loading = False
+        item = self.keyTableWidget.item(row, 1)
+        key = (item.data(UserRole) or "") if item else ""
+        if not key or key == self.conf.active_key:
+            return
+        self.conf.active_key = key
+        self._update_current_marker()
 
     def _on_copy_key(self, key: str):
         if not key:
@@ -305,20 +307,16 @@ class SettingDialog(QtWidgets.QDialog, Ui_SettingDialog):
         self._refresh_key_list()
 
     def _apply_key_random_state(self):
-        """随机模式下禁止选中表格行（不区分当前 Key），并清除残留的选中高亮"""
+        """随机模式下禁止选中表格行（不区分当前 Key）"""
         table = self.keyTableWidget
         if self.conf.random_key:
             table.setSelectionMode(NoSelection)
-            self._loading = True
-            try:
-                # 注意：NoSelection 模式下 setCurrentCell(-1,-1) 是 NoUpdate，
-                # 不会清除已有选中状态，必须显式清空 selection model
-                table.selectionModel().clear()
-            finally:
-                self._loading = False
-            table.viewport().update()
+            table.clearSelection()
         else:
             table.setSelectionMode(SingleSelection)
+            row = self._active_row()
+            if row >= 0:
+                table.setCurrentCell(row, 1)
 
     def _on_key_random_toggled(self, *_args):
         enabled = self.checkBox_key_rand.isChecked()
