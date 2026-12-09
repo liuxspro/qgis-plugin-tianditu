@@ -149,6 +149,10 @@
     {
       "name": "广东省2022年影像图",
       "uri": "crs=EPSG:4490&format=image/png&tilePixelRatio=0&layers=DOM_2022&styles=default&tileMatrixSet=CGCS2000QuadF7T18&url=https://wmts.liuxs.pro/tianditu/guangdong"
+    },
+    {
+      "name": "广东省2023年影像图",
+      "uri": "crs=EPSG:4490&format=image/png&tilePixelRatio=0&layers=dom2023&styles=default&tileMatrixSet=CGCS2000QuadF7T18&url=https://wmts.liuxs.pro/tianditu/guangdong"
     }
   ],
   "天地图-北京": [
@@ -254,127 +258,127 @@
   "天地图-湖南": [
     {
       "name": "湖南 1967年2米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=8&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img1967&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2017年1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161283&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2017_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2017年2米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=7&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2017_2m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2018年全年1米",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161278&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2018_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2019年0.5米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161272&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img20219_05m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2020年0.5米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161279&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2020_05m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2020年第四季度2米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161266&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2020Q4_2m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2021年第一季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=9&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2021Q1_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2021年第二季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161239&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2021Q2_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2021年第三季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=10&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2021Q3_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2021年第四季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161240&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2021Q4_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2022年0.5米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161241&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2022_05m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2022年第一季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=11&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2022Q1_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2022年第二季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=12&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2022Q2_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2022年第三季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=13&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2022Q3_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2022年第四季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=14&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2022Q4_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2023年第三季度0.5米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161242&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2023Q3_05m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2023年第一季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=15&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2023Q1_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2023年第二季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161243&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2023Q2_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2023年第四季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161244&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2023Q4_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2024年第三季度0.5米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161268&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2024Q3_05m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2024年第一季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=16&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2024Q1_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2024年第二季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161245&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2024Q2_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2024年第四季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161267&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2024Q4_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2025年第一季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161271&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2025Q_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2025年第二季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161277&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2025Q2_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2025年第三季度1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161280&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2025Q3_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2025年第四季度0.5米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161284&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2025Q4_05m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2026年1-2月1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161285&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2026M1_2_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 2026年3-4月1米影像",
-      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=161288&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hunan_img2026M3_4_1m&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     },
     {
       "name": "湖南 1：25万地质图",
-      "uri": "crs=EPSG:4490&format=image/png&tilePixelRatio=0&layers=huana_1_25_dizhi&styles=default&tileMatrixSet=CustomGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
+      "uri": "crs=EPSG:4490&format=image/png&tilePixelRatio=0&layers=huana_1_25_dizhi&styles=default&tileMatrixSet=HunanCGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/hunan"
     }
   ],
   "天地图-河南": [
@@ -587,7 +591,115 @@
       "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=hehei_2011&styles=default&tileMatrixSet=CGCS2000QuadF1T17&url=https://wmts.liuxs.pro/tianditu/hebei"
     }
   ],
+  "天地图-山西": [
+    {
+      "name": "山西 2024 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2024&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2023 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2023&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2022 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2022&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2021 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2021&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2020 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2020&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2019 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2019&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2018 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2018&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2017 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2017&styles=default&tileMatrixSet=CGCS2000QuadF1T15&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2016 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2016&styles=default&tileMatrixSet=CGCS2000QuadF1T15&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2015 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2015&styles=default&tileMatrixSet=CGCS2000QuadF1T15&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2014 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2014&styles=default&tileMatrixSet=CGCS2000QuadF1T15&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    },
+    {
+      "name": "山西 2013 年影像地图",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=shanxi_2013&styles=default&tileMatrixSet=CGCS2000QuadF1T15&url=https://wmts.liuxs.pro/tianditu/shanxi"
+    }
+  ],
+  "天地图-江西": [
+    {
+      "name": "1996年南昌市影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_img1996&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2010年南昌市影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_NCS_DOM_2010_001&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2015年南昌市影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_NCS_DOM_2015&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2019年南昌市影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_NCS_DOM_2019&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2020年南昌市影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_NCS_DOM_2020&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2022年江西省影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_2022YX100&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2023年江西省影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_2023tif2&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2024年江西省影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_2024YX100&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2025年第一季度江西省影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_2025-1hk&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2025年第二季度江西省影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_2025Q2100&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    },
+    {
+      "name": "2026年第一季度江西省影像",
+      "uri": "crs=EPSG:4490&format=image/jpeg&tilePixelRatio=0&layers=jiangxi_2026YXv1&styles=default&tileMatrixSet=CGCS2000Quad&url=https://wmts.liuxs.pro/tianditu/jiangxi"
+    }
+  ],
   "天地图-新疆": [
+    {
+      "name": "新疆 2026影像10月2米 影像",
+      "uri": "crs=EPSG:4490&format=image/png&tilePixelRatio=0&layers=xinjiang_2026img10_2m&styles=default&tileMatrixSet=CGCS2000QuadF1T16&url=https://wmts.liuxs.pro/tianditu/xinjiang"
+    },
+    {
+      "name": "新疆 2026影像9月2米 影像",
+      "uri": "crs=EPSG:4490&format=image/png&tilePixelRatio=0&layers=xinjiang_2026img09_2m&styles=default&tileMatrixSet=CGCS2000QuadF1T16&url=https://wmts.liuxs.pro/tianditu/xinjiang"
+    },
+    {
+      "name": "新疆 2026影像8月2米 影像",
+      "uri": "crs=EPSG:4490&format=image/png&tilePixelRatio=0&layers=xinjiang_2026img08_2m&styles=default&tileMatrixSet=CGCS2000QuadF1T16&url=https://wmts.liuxs.pro/tianditu/xinjiang"
+    },
     {
       "name": "新疆 2026影像7月2米 影像",
       "uri": "crs=EPSG:4490&format=image/png&tilePixelRatio=0&layers=xinjiang_2026img07_2m&styles=default&tileMatrixSet=CGCS2000QuadF1T16&url=https://wmts.liuxs.pro/tianditu/xinjiang"
