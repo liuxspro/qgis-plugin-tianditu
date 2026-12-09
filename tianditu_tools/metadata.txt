@@ -4,7 +4,7 @@ qgisMinimumVersion=3.18
 qgisMaximumVersion=4.99
 description=天地图底图加载
 about=QGIS 天地图工具，方便进行天地图瓦片底图的添加以及简单实现了部分天地图 Web 服务 API（地名搜索、地理编码查询、逆地理编码查询）
-version=0.7.1
+version=0.7.2
 tags=basemap, xyz, tianditu, geocoder, 天地图
 icon=images/icon.png
 experimental=False
@@ -15,6 +15,9 @@ homepage=https://liuxs.pro/projects/tianditu-tools
 tracker=https://github.com/liuxspro/qgis-plugin-tianditu/issues
 repository=https://github.com/liuxspro/qgis-plugin-tianditu
 changelog=
+  Version 0.7.2 2026/12/9:
+  * Fix: toolbar name
+  * Fix: key始终选择第一个
   Version 0.7.1 2026/11/9:
   * 新增天地图4490坐标系图层
   * 设置页面重构
@@ -23,5 +26,3 @@ changelog=
   * 新增天地图地名定位器与行政区域定位器
   * 新增含注记图层组
   * 省级节点地图重构
-  Version 0.5.6 2026/5/4:
-  * 移除失效地图
