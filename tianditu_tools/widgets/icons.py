@@ -11,6 +11,7 @@ icon_dict = {
     "search": "./images/search.svg",
     "check": "./images/FluentCheckmark12Filled.svg",
     "fitzoom": "./images/fitzoom.svg",
+    "timeline": "./images/timeline.svg",
     "point": "./images/mIconPointLayer.svg",
     "polygon": "./images/mIconPolygonLayer.svg",
 }

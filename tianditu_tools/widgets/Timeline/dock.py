@@ -7,10 +7,13 @@ from qgis.PyQt.QtCore import QTimer
 from ...compat import BottomDockWidgetArea, NoError, Ui_TimelineDock
 from ...qgis_utils import create_raster_layer
 from ...utils import make_request
-from .timeline_bar import TimelineBar
 from .sources import build_source
+from .timeline_bar import TimelineBar
 
 REFRESH_DELAY_MS = 800
+
+# Python 子类的 QWidget 如果被 GC，对应的 Qt 对象也会被销毁，这里保存强引用
+_DOCKS = {}
 
 
 class TimelineDock(QtWidgets.QDockWidget, Ui_TimelineDock):
@@ -179,10 +182,13 @@ class TimelineDock(QtWidgets.QDockWidget, Ui_TimelineDock):
 
 def open_timeline_dock(iface, province):
     """打开（或复用）底部时间轴 dock 并切到指定省份"""
-    dock = iface.mainWindow().findChild(TimelineDock)
+    dock = _DOCKS.get("current")
+    if dock is None:
+        dock = iface.mainWindow().findChild(TimelineDock)
     if dock is None:
         dock = TimelineDock(iface)
         iface.addDockWidget(BottomDockWidgetArea, dock)
+    _DOCKS["current"] = dock
     dock.set_source(build_source(province))
     dock.show()
     dock.raise_()
@@ -190,9 +196,23 @@ def open_timeline_dock(iface, province):
 
 
 def refresh_timeline_dock(iface):
-    dock = iface.mainWindow().findChild(TimelineDock)
+    dock = _DOCKS.get("current")
+    if dock is None:
+        dock = iface.mainWindow().findChild(TimelineDock)
     if dock is not None and dock.isVisible():
         dock.refresh(force=True)
+
+
+def close_timeline_dock(iface):
+    dock = _DOCKS.pop("current", None)
+    if dock is None:
+        dock = iface.mainWindow().findChild(TimelineDock)
+    if dock is None:
+        return
+    dock.close()
+    iface.removeDockWidget(dock)
+    dock.setParent(None)
+    dock.deleteLater()
 
 
 def _set_layer_visible(layer):

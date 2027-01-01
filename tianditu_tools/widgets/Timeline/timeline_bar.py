@@ -36,6 +36,9 @@ class TimelineBar(QtWidgets.QWidget):
     DOT_Y = 18.0
     LABEL_BASELINE = 38.0
     ACCENT_COLOR = QtGui.QColor("#1a73e8")
+    # 横坐标混合系数：1 = 纯日期比例，0 = 每档等距
+    # 取值小于 1 时，久远档期的大空档会被压缩，近年密集区会被撑开
+    TIME_BLEND = 0.5
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -227,15 +230,18 @@ class TimelineBar(QtWidgets.QWidget):
         if right - left < 1:
             left, right = 14.0, max(self.width() - 14.0, 15.0)
         first = self._items[0]["date"]
-        last = self._items[-1]["date"]
-        span = first.daysTo(last)
-        if span <= 0 or len(self._items) == 1:
+        span = first.daysTo(self._items[-1]["date"])
+        count = len(self._items)
+        if span <= 0 or count == 1:
             middle = (left + right) / 2
             return [middle for _ in self._items]
-        return [
-            left + (right - left) * first.daysTo(item["date"]) / span
-            for item in self._items
-        ]
+        points = []
+        for index, item in enumerate(self._items):
+            date_ratio = first.daysTo(item["date"]) / span
+            rank_ratio = index / (count - 1)
+            ratio = self.TIME_BLEND * date_ratio + (1.0 - self.TIME_BLEND) * rank_ratio
+            points.append(left + (right - left) * ratio)
+        return points
 
     def _pill_color(self):
         base = self.palette().color(self.backgroundRole())

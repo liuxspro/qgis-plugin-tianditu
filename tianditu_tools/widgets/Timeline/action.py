@@ -1,8 +1,8 @@
 from qgis.PyQt.QtWidgets import QAction, QMenu
 
 from ..icons import icons
-from .dock import TimelineDock, open_timeline_dock
-from .sources import PROVINCES
+from .dock import close_timeline_dock, open_timeline_dock
+from .sources import available_provinces
 
 
 class TimelineAction(QAction):
@@ -11,13 +11,12 @@ class TimelineAction(QAction):
     def __init__(self, iface, parent=None):
         super().__init__(parent)
         self.iface = iface
-        # 图标后期再定，先用地图图标占位
-        self.setIcon(icons["map"])
+        self.setIcon(icons["timeline"])
         self.setText("历史影像时间轴")
 
         menu = QMenu(parent)
-        for province in PROVINCES:
-            action = menu.addAction(province)
+        for province in available_provinces():
+            action = menu.addAction(icons["map"], province)
             action.triggered.connect(
                 lambda checked=False, p=province: self.open_timeline(p)
             )
@@ -27,10 +26,4 @@ class TimelineAction(QAction):
         open_timeline_dock(self.iface, province)
 
     def unload(self):
-        dock = self.iface.mainWindow().findChild(TimelineDock)
-        if dock is None:
-            return
-        dock.close()
-        self.iface.removeDockWidget(dock)
-        dock.setParent(None)
-        dock.deleteLater()
+        close_timeline_dock(self.iface)

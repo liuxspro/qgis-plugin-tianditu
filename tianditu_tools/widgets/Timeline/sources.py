@@ -13,8 +13,6 @@ from ...qgis_utils import canvas_center_lonlat, canvas_zoom_level
 from ...utils import PluginConfig, PluginDir
 
 PROVINCE_FILE = "maps/tianditu_province.json"
-# 目前开放的省份：山东是动态查询，江苏是固定档期
-PROVINCES = ("山东", "江苏")
 
 # 山东天地图历史影像的 WMTS capabilities 服务
 SD_HIS_WMTS_SERVER = "https://wmts.liuxs.pro/"
@@ -27,11 +25,27 @@ IMAGERY_KEYWORDS = ("影像", "遥感")
 _CN_QUARTER = {"一": 1, "二": 2, "三": 3, "四": 4}
 
 
+def available_provinces():
+    """山东（动态查询）+ 其余能从图层名解析出档期的省级节点"""
+    provinces = ["山东"]
+    for province in _province_names():
+        if build_source(province).items():
+            provinces.append(province)
+    return provinces
+
+
 def build_source(province):
     """按省份名构造数据源"""
     if province == "山东":
         return SdDynamicSource()
     return StaticSource(province, _province_entries(province))
+
+
+def _province_names():
+    path = PluginDir.joinpath(PROVINCE_FILE)
+    with open(path, "r", encoding="utf-8") as file:
+        data = json.load(file)
+    return [key.replace("天地图-", "") for key in data]
 
 
 def _province_entries(province):
@@ -158,7 +172,7 @@ def parse_province_date(name: str):
     """从省份影像图层名里解析档期日期，解析不出返回 None
 
     支持：`2024年1-4月`、`2024年4季度`、`2024年第四季度`、`2002-2004`、
-    `1998_2003`、裸年份 `2024`。
+    `1998_2003`、`60年代`、裸年份 `2024`。
     """
     match = re.search(r"(\d{4})\s*年?\s*(\d{1,2})\s*[-_~～至]\s*(\d{1,2})\s*月", name)
     if match:
@@ -169,6 +183,9 @@ def parse_province_date(name: str):
     match = re.search(r"(\d{4})\s*[-_~～至]\s*(\d{4})", name)
     if match:
         return QDate(int(match.group(1)), 1, 1)
+    match = re.search(r"(\d{2})\s*年代", name)
+    if match:
+        return QDate(1900 + int(match.group(1)), 1, 1)
     match = re.search(r"(\d{4})", name)
     if match:
         return QDate(int(match.group(1)), 1, 1)
