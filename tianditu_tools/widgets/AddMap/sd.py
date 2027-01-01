@@ -11,7 +11,6 @@ from qgis.PyQt.QtWidgets import QAction, QListWidgetItem, QTreeWidgetItem
 
 from ...compat import (
     AlignCenter,
-    BottomDockWidgetArea,
     DescendingOrder,
     HeaderStretch,
     NoError,
@@ -20,12 +19,17 @@ from ...compat import (
     UserRole,
     exec_dialog,
 )
-from ...qgis_utils import add_raster_layer, push_message
+from ...qgis_utils import (
+    add_raster_layer,
+    canvas_center_lonlat,
+    canvas_zoom_level,
+    push_message,
+)
 from ...utils import PluginConfig, make_request
 from ..icons import icons
-from .sd_timeline import SdTimelineDock
+from ..Timeline import open_timeline_dock, refresh_timeline_dock
+from ..Timeline.sources import get_sd_his_uri
 from .token_dialog import SdTokenDialog
-from .utils import canvas_center_lonlat, canvas_zoom_level, get_sd_his_uri
 
 
 class SdDock(QtWidgets.QDockWidget, Ui_SdDockWidget):
@@ -37,7 +41,6 @@ class SdDock(QtWidgets.QDockWidget, Ui_SdDockWidget):
         self.init_tree_widget()
         self.conf = PluginConfig()
         self.tk = None
-        self.timeline_dock = None
         self.pushButton_token.clicked.connect(self.show_token_dialog)
         self.pushButton_timeline.clicked.connect(self.show_timeline_dock)
         self.sd_tile_data = {
@@ -62,8 +65,7 @@ class SdDock(QtWidgets.QDockWidget, Ui_SdDockWidget):
             self.set_token_status("Token 已配置")
         else:
             self.set_token_status("未配置 Token", is_warning=True)
-        if self.timeline_dock is not None and self.timeline_dock.isVisible():
-            self.timeline_dock.refresh(force=True)
+        refresh_timeline_dock(self.iface)
 
     def set_token_status(self, text: str, is_warning: bool = False):
         color = "#cf222e" if is_warning else "#808080"
@@ -120,13 +122,8 @@ class SdDock(QtWidgets.QDockWidget, Ui_SdDockWidget):
         return canvas_zoom_level(self.iface)
 
     def show_timeline_dock(self):
-        if self.timeline_dock is None:
-            self.timeline_dock = self.iface.mainWindow().findChild(SdTimelineDock)
-        if self.timeline_dock is None:
-            self.timeline_dock = SdTimelineDock(self.iface)
-            self.iface.addDockWidget(BottomDockWidgetArea, self.timeline_dock)
-        self.timeline_dock.show()
-        self.timeline_dock.raise_()
+        # 快捷方式：打开通用时间轴并选中山东
+        open_timeline_dock(self.iface, "山东")
 
     def set_his_status(self, text: str):
         self.label_his_status.setText(text)

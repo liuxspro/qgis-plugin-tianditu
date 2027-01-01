@@ -1,4 +1,4 @@
-# Form implementation generated from reading ui file './tianditu_tools/ui/sd_timeline.ui'
+# Form implementation generated from reading ui file './tianditu_tools/ui/timeline_dock.ui'
 #
 # Created by: PyQt6 UI code generator 6.8.1
 #
@@ -9,10 +9,10 @@
 from qgis.PyQt import QtCore, QtGui, QtWidgets
 
 
-class Ui_SdTimelineDock(object):
-    def setupUi(self, SdTimelineDock):
-        SdTimelineDock.setObjectName("SdTimelineDock")
-        SdTimelineDock.resize(900, 86)
+class Ui_TimelineDock(object):
+    def setupUi(self, TimelineDock):
+        TimelineDock.setObjectName("TimelineDock")
+        TimelineDock.resize(900, 86)
         self.dockWidgetContents = QtWidgets.QWidget()
         self.dockWidgetContents.setObjectName("dockWidgetContents")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.dockWidgetContents)
@@ -59,14 +59,14 @@ class Ui_SdTimelineDock(object):
         self.horizontalLayout_info.addWidget(self.pushButton_next)
         self.horizontalLayout_info.setStretch(0, 1)
         self.verticalLayout.addLayout(self.horizontalLayout_info)
-        SdTimelineDock.setWidget(self.dockWidgetContents)
+        TimelineDock.setWidget(self.dockWidgetContents)
 
-        self.retranslateUi(SdTimelineDock)
-        QtCore.QMetaObject.connectSlotsByName(SdTimelineDock)
+        self.retranslateUi(TimelineDock)
+        QtCore.QMetaObject.connectSlotsByName(TimelineDock)
 
-    def retranslateUi(self, SdTimelineDock):
+    def retranslateUi(self, TimelineDock):
         _translate = QtCore.QCoreApplication.translate
-        SdTimelineDock.setWindowTitle(_translate("SdTimelineDock", "历史影像时间轴"))
-        self.label_timeline_status.setText(_translate("SdTimelineDock", "拖动或缩放画布后自动查询画布中心的历史影像"))
-        self.pushButton_prev.setToolTip(_translate("SdTimelineDock", "上一期"))
-        self.pushButton_next.setToolTip(_translate("SdTimelineDock", "下一期"))
+        TimelineDock.setWindowTitle(_translate("TimelineDock", "历史影像时间轴"))
+        self.label_timeline_status.setText(_translate("TimelineDock", "拖动或缩放画布后自动查询画布中心的历史影像"))
+        self.pushButton_prev.setToolTip(_translate("TimelineDock", "上一期"))
+        self.pushButton_next.setToolTip(_translate("TimelineDock", "下一期"))

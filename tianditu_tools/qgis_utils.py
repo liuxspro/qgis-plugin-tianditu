@@ -1,5 +1,9 @@
+import math
+
 from qgis.core import (
     Qgis,
+    QgsCoordinateReferenceSystem,
+    QgsCoordinateTransform,
     QgsFeature,
     QgsGeometry,
     QgsMessageLog,
@@ -106,3 +110,24 @@ def add_raster_layer_group(layers, group_name, provider_type="wms"):
 
 def log_message(message: str):
     QgsMessageLog.logMessage(message, "Tianditu-Tools", Qgis.Info)
+
+
+def canvas_center_lonlat(iface):
+    """返回画布中心的经纬度（EPSG:4326）"""
+    canvas = iface.mapCanvas()
+    transform = QgsCoordinateTransform(
+        canvas.mapSettings().destinationCrs(),
+        QgsCoordinateReferenceSystem("EPSG:4326"),
+        QgsProject.instance(),
+    )
+    center = transform.transform(canvas.center())
+    return center.x(), center.y()
+
+
+def canvas_zoom_level(iface):
+    """按 Web 墨卡托比例尺换算画布对应的瓦片层级"""
+    scale = iface.mapCanvas().scale()
+    scales = [
+        2 * math.pi * 6378137 / (256 * pow(2, level) * 0.00028) for level in range(22)
+    ]
+    return min(range(len(scales)), key=lambda i: abs(scales[i] - scale))
