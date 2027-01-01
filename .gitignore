@@ -132,3 +132,8 @@ dmypy.json
 # node modules
 node_modules/
 cache/
+# temp folder
+_*/
+# preview 生成的截图与 UI 包装
+preview/*.png
+preview/ui_*.py

@@ -6,6 +6,7 @@ from .AddMap.sd import SdDock
 from .icons import icons
 from .Search import SearchAction
 from .Setting import SettingAction
+from .Timeline import TimelineAction
 
 
 class TiandituToolbar(QToolBar):
@@ -27,10 +28,12 @@ class TiandituToolbar(QToolBar):
         # 添加 Action
         action_setting = SettingAction(toolbar=self, parent=self)
         action_search = SearchAction(iface=self.iface, parent=self)
+        action_timeline = TimelineAction(iface=self.iface, parent=self)
         # action_fitzoom = FitZoomAction(iface=self.iface, parent=self)
 
         self.addAction(action_setting)
         self.addAction(action_search)
+        self.addAction(action_timeline)
 
     def init_config(self):
         self.conf.init_config()
