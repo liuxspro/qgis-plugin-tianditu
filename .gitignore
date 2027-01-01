@@ -132,3 +132,5 @@ dmypy.json
 # node modules
 node_modules/
 cache/
+# temp folder
+_*/
